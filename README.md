@@ -7,3 +7,4 @@
 - [x] v0.0.1 Current preliminary development
 - [x] v0.0.2 Working DB storage for entry forms
 - [ ] Rent logic
+- [ ] Rent logging logic for reconciliation (later on)
