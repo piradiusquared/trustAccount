@@ -317,3 +317,34 @@ export const EmptyRentForm: CreateRentInput = {
     amountDueCents: 0,
     leaseRemainCents: 0
 }
+
+/**
+ * 
+ * leaseid: get from dropdown selection like property selecting owner
+ * processrent function: extract payment record, use leaseid to find rent associated (guarantee 1)
+ * 
+ * 
+ */
+export interface PaymentRecord {
+    leaseId: EntityId;
+    paymentCents: number;
+    paymentDate: string;
+    reason: string;
+
+    createdAt: IsoDate;
+    updatedAt: IsoDate;
+}
+
+export interface PaymentInput {
+    paymentCents: number;
+    leaseId: string;
+    paymentDate: string;
+    reason: string;
+}
+
+export const EmptyPaymentForm: PaymentInput = {
+    paymentCents: 0,
+    leaseId: '',
+    paymentDate: '',
+    reason: ''
+}
