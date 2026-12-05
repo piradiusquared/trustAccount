@@ -4,10 +4,22 @@ import { CreateRentInput, EntityId, RentRecord } from '../lib/datatypes';
 import { AUD, dinero, Dinero,  } from 'dinero.js';
 
 
-export const RentManager = {
+export const rentManager = {
     async getAll(): Promise<RentRecord[]> {
         const db = await getDatabase();
-        return await db.select<RentRecord[]>('SELECT * FROM rent ORDER BY nextDue ASC');
+        return await db.select<RentRecord[]>('SELECT * FROM rent');
+    },
+
+    async getPropertyRef(id: EntityId): Promise<string>{
+        const db = await getDatabase();
+        const propertyid = await db.select(`
+            SELECT l.propertyid
+            FROM rent r
+            JOIN leases l
+                ON ? = r.leaseid`, [id])
+        return await db.select(`
+            SELECT reference FROM properties
+            WHERE id = ?`, [propertyid]);
     },
 
     // // Warning: all calls to function must have rent in cents
@@ -35,8 +47,12 @@ export const RentManager = {
 
     /**
      * Processes incoming rent. Deducts "total" due in the lease, and updates stored credit
-     * @param id lease id to update
-     * @param rentInc **incoming** rent to be processed
+     * @param paymententry stores all required variables to process rent
+     * planning:
+     * get leaseid. Lease will have at most 1 rent entry associated. No method of populating rent unless through new lease
+     * use leaseid to find corresponding rent id. then use this to get numbers and actively change values inside entry
+     * 
+     * historical logging would probably need to have another table that tracks each lease's payment progress
      */
     async processRent(id: EntityId, rentInc: number): Promise<void> {
         const db = await getDatabase();
