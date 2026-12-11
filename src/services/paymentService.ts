@@ -1,10 +1,10 @@
 import { getDatabase } from '../lib/database';
 import { v7 as uuidv7 } from 'uuid';
-import { CreateRentInput, EntityId, RentRecord } from '../lib/datatypes';
+import { CreateRentInput, EntityId, PaymentInput, PaymentRecord, RentRecord } from '../lib/datatypes';
 import { AUD, dinero, Dinero,  } from 'dinero.js';
 
 
-export const rentManager = {
+export const paymentService = {
     async getAll(): Promise<RentRecord[]> {
         const db = await getDatabase();
         return await db.select<RentRecord[]>('SELECT * FROM rent');
@@ -53,10 +53,11 @@ export const rentManager = {
      * use leaseid to find corresponding rent id. then use this to get numbers and actively change values inside entry
      * 
      * historical logging would probably need to have another table that tracks each lease's payment progress
+     * rentinc is in cents (form processes to cents)
      */
-    async processRent(id: EntityId, rentInc: number): Promise<void> {
+    async processRent(id: EntityId, rentInc: number, updatedAt: string): Promise<void> {
         const db = await getDatabase();
-        const now = new Date().toISOString();
+        // const now = new Date().toISOString();
 
         const rows = await db.select<RentRecord[]>(
         `SELECT * FROM rent WHERE leaseId = ?`,
@@ -86,7 +87,19 @@ export const rentManager = {
             `UPDATE rent 
             SET paidTo = ?, creditCents = ?, daysLeft = ?, leaseRemainCents = ?, updatedAt = ? 
             WHERE leaseId = ?`,
-            [newPaidTo, newCredit, daysLeft, leaseRemain, now, id]
+            [newPaidTo, newCredit, daysLeft, leaseRemain, updatedAt, id]
         );
-    }
+    },
+
+    // Not sure if needed
+    // async create(input: PaymentInput): Promise<PaymentRecord> {
+    //     const db = await getDatabase();
+    //     const now = new Date().toISOString();
+    //     const record: PaymentRecord = {
+    //         ...input,
+    //         createdAt: now,
+    //         updatedAt: now
+    //     };
+    // }
+
 }
