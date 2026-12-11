@@ -1,7 +1,9 @@
 import { Link } from 'react-router'
-import { RentRecord } from '../../lib/datatypes'
+import { EmptyPaymentForm, RentRecord, PaymentInput, LeaseRecord } from '../../lib/datatypes'
 import { useEffect, useState } from 'react'
-import { rentManager } from '../../services/rentManager';
+import { paymentService } from '../../services/paymentService';
+import { useForm } from '../../services/utils';
+import { leaseService } from '../../services/leaseService';
 
 /**
  * Payment HTML
@@ -11,8 +13,35 @@ import { rentManager } from '../../services/rentManager';
 export function Payment() {
     const [rents, setRent] = useState<RentRecord[]>([]);
     useEffect(() => {
-        rentManager.getAll().then(setRent);
+        paymentService.getAll().then(setRent);
     })
+
+    const [leaseList, setLeases] = useState<LeaseRecord[]>([]);
+    useEffect(() => {
+        leaseService.getActive().then(setLeases);
+    })
+
+    const { form, setForm, handleChange } = useForm(EmptyPaymentForm);
+
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        const paymentCents = form.paymentCents * 100;
+
+        const payload: PaymentInput = {
+            paymentCents : paymentCents,
+            reason : form.reason.trim(),
+            paymentDate: form.paymentDate.trim(),
+            leaseId : form.leaseId.trim()
+        }
+
+        try {
+            const newPayment = await paymentService.processRent(form.leaseId, paymentCents, form.paymentDate);
+            setForm(EmptyPaymentForm);
+        } catch (error) {
+            console.error("failed to process payment: ?", error);
+        }
+    }
 
     return (
         <div className="content-container">
@@ -54,7 +83,45 @@ export function Payment() {
                 </table>
             </div>
 
-            <div className="card-active">
+            <h1>New payment</h1>
+            <div className="content-form-flex">
+                <form className='content-form' onSubmit={handleSubmit}>
+                    <div className="content-form-flex">
+                        <label>
+                            <span>Lease Reference</span>
+                            <select name="leaseId" value={form.leaseId} onChange={handleChange} required>
+                                <option value="">-- Select a Lease --</option>
+                                {/* TODO: add a reference input to leases for readability */}
+                                {leaseList.map((lease) => (
+                                    <option key={lease.id} value={lease.id}>
+                                        {lease.id}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Payment Amount (dollars)</span>
+                            <input name="paymentCents" onChange={handleChange}></input>
+                        </label>
+
+                        <label>
+                            <span>Payment Date</span>
+                            <input type="date" name="paymentDate" onChange={handleChange}></input>
+                        </label>
+
+                        <label>
+                            <span>Payment Reason</span>
+                            <input name="reason" onChange={handleChange}></input>
+                        </label>
+                    </div>
+                    
+                    <div className="content-form-actions">
+                        <button type='submit' className='drop-right'>
+                            Submit Payment
+                        </button>
+                    </div>
+                </form>
                 
             </div>
         </div>
