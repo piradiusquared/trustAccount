@@ -1,4 +1,4 @@
-import { EmptyPaymentForm, RentRecord, PaymentInput, LeaseRecord } from '../../lib/datatypes'
+import { EmptyPaymentForm, PaymentRecord, PaymentInput, LeaseRecord } from '../../lib/datatypes'
 import { SubmitEventHandler, useEffect, useState } from 'react'
 import { paymentService } from '../../services/paymentService';
 import { useForm } from '../../services/utils';
@@ -10,7 +10,7 @@ import { leaseService } from '../../services/leaseService';
  * @returns HTML page of payments
  */
 export function Payment() {
-    const [payments, setPayments] = useState<RentRecord[]>([]);
+    const [payments, setPayments] = useState<PaymentRecord[]>([]);
     useEffect(() => {
         paymentService.getAll().then(setPayments);
     })

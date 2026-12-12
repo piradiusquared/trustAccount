@@ -1,13 +1,13 @@
 import { getDatabase } from '../lib/database';
 import { v7 as uuidv7 } from 'uuid';
-import { CreateRentInput, EntityId, PaymentInput, PaymentRecord, RentRecord } from '../lib/datatypes';
+import { CreatePaymentInput, EntityId, PaymentInput, PaymentRecord, PaymentRecord } from '../lib/datatypes';
 import { AUD, dinero, Dinero,  } from 'dinero.js';
 
 
 export const paymentService = {
-    async getAll(): Promise<RentRecord[]> {
+    async getAll(): Promise<PaymentRecord[]> {
         const db = await getDatabase();
-        return await db.select<RentRecord[]>('SELECT * FROM payments');
+        return await db.select<PaymentRecord[]>('SELECT * FROM payments');
     },
 
     async getPropertyRef(id: EntityId): Promise<string>{
@@ -59,7 +59,7 @@ export const paymentService = {
         const db = await getDatabase();
         // const now = new Date().toISOString();
 
-        const rows = await db.select<RentRecord[]>(
+        const rows = await db.select<PaymentRecord[]>(
         `SELECT * FROM payments WHERE leaseId = ?`,
         [id]
         );

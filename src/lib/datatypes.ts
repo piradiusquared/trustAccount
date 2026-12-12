@@ -277,7 +277,7 @@ export const EmptyTenantForm: CreateTenantInput = {
  * Rent management. Record, input, empty
  * Used in the background and by the lease page
  */
-export interface RentRecord {
+export interface PaymentRecord {
     id: EntityId;
     leaseId: EntityId;
     rentCents: number;
@@ -294,7 +294,7 @@ export interface RentRecord {
     updatedAt: IsoDate;
 }
 
-export interface CreateRentInput {
+export interface CreatePaymentInput {
     rentCents: number;
     creditCents: number;
     rentFrequency: string;
@@ -306,7 +306,7 @@ export interface CreateRentInput {
     leaseRemainCents: number;
 }
 
-export const EmptyRentForm: CreateRentInput = {
+export const EmptyRentForm: CreatePaymentInput = {
     rentCents: 0,
     creditCents: 0,
     rentFrequency: '',
