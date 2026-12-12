@@ -21,7 +21,7 @@
 
 .content-form-flex > label {
     display: flex;
-    width: 30%;
+    width: 80%;
     justify-content: space-between;
     padding: 0.2rem;
 }
