@@ -6,13 +6,13 @@ import { leaseService } from '../../services/leaseService';
 
 /**
  * Payment HTML
- * Provides overview of upcoming due rents
+ * Provides overview of upcoming due payments
  * @returns HTML page of payments
  */
 export function Payment() {
-    const [rents, setRent] = useState<RentRecord[]>([]);
+    const [payments, setPayments] = useState<RentRecord[]>([]);
     useEffect(() => {
-        paymentService.getAll().then(setRent);
+        paymentService.getAll().then(setPayments);
     })
 
     const [leaseList, setLeases] = useState<LeaseRecord[]>([]);
@@ -67,16 +67,16 @@ export function Payment() {
                     </thead>
 
                     <tbody>
-                        {rents.map(rent => (
-                            <tr key={rent.daysLeft}>
+                        {payments.map(payment => (
+                            <tr key={payment.daysLeft}>
                                 <td className='content-table-td'>{}</td>
-                                <td className='content-table-td'>{rent.amountDueCents}</td>
-                                <td className='content-table-td'>{rent.creditCents}</td>
-                                <td className='content-table-td'>{rent.daysLeft}</td>
-                                <td className='content-table-td'>{rent.leaseRemainCents}</td>
-                                <td className='content-table-td'>{rent.paidTo}</td>
-                                <td className='content-table-td'>{rent.rentCents}</td>
-                                <td className='content-table-td'>{rent.rentFrequency}</td>
+                                <td className='content-table-td'>{payment.amountDueCents}</td>
+                                <td className='content-table-td'>{payment.creditCents}</td>
+                                <td className='content-table-td'>{payment.daysLeft}</td>
+                                <td className='content-table-td'>{payment.leaseRemainCents}</td>
+                                <td className='content-table-td'>{payment.paidTo}</td>
+                                <td className='content-table-td'>{payment.rentCents}</td>
+                                <td className='content-table-td'>{payment.rentFrequency}</td>
                             </tr>
                         ))}
                     </tbody>

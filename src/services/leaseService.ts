@@ -109,7 +109,7 @@ export const leaseService = {
         const paidTo = record.startDate;
 
         await db.execute(
-            `INSERT INTO rent (
+            `INSERT INTO payments (
                 id, leaseId, rentCents, creditCents, rentFrequency, startDate,
                 endDate, paidTo, daysLeft, amountDueCents, leaseRemainCents
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,

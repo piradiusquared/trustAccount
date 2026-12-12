@@ -7,16 +7,16 @@ import { AUD, dinero, Dinero,  } from 'dinero.js';
 export const paymentService = {
     async getAll(): Promise<RentRecord[]> {
         const db = await getDatabase();
-        return await db.select<RentRecord[]>('SELECT * FROM rent');
+        return await db.select<RentRecord[]>('SELECT * FROM payments');
     },
 
     async getPropertyRef(id: EntityId): Promise<string>{
         const db = await getDatabase();
         const propertyid = await db.select(`
             SELECT l.propertyid
-            FROM rent r
+            FROM payments p
             JOIN leases l
-                ON ? = r.leaseid`, [id])
+                ON ? = p.leaseid`, [id])
         return await db.select(`
             SELECT reference FROM properties
             WHERE id = ?`, [propertyid]);
@@ -60,7 +60,7 @@ export const paymentService = {
         // const now = new Date().toISOString();
 
         const rows = await db.select<RentRecord[]>(
-        `SELECT * FROM rent WHERE leaseId = ?`,
+        `SELECT * FROM payments WHERE leaseId = ?`,
         [id]
         );
 
@@ -68,7 +68,7 @@ export const paymentService = {
         throw new Error(`No rent record found for leaseId: ${id}`);
         }
 
-        const entry = rows[0];
+        const entry = rows[0]; // get entry from rent
 
         const rawPayment = rentInc + entry.creditCents;
         const daysPaid = Math.floor((rawPayment * 7) / entry.rentCents);
@@ -80,14 +80,13 @@ export const paymentService = {
 
         const paidToDate = new Date(entry.paidTo);
         paidToDate.setUTCDate(paidToDate.getUTCDate() + daysPaid);
-        const newPaidTo = paidToDate.toISOString();
 
         // Save the updated paidTo, creditCents, and updatedAt back to SQLite
         await db.execute(
             `UPDATE rent 
             SET paidTo = ?, creditCents = ?, daysLeft = ?, leaseRemainCents = ?, updatedAt = ? 
             WHERE leaseId = ?`,
-            [newPaidTo, newCredit, daysLeft, leaseRemain, updatedAt, id]
+            [paidToDate, newCredit, daysLeft, leaseRemain, updatedAt, id]
         );
     },
 

@@ -104,7 +104,7 @@ pub fn run() {
                     );
 
                     -- 5. Rent Tracking Table
-                    CREATE TABLE IF NOT EXISTS rent (
+                    CREATE TABLE IF NOT EXISTS payments (
                         id TEXT PRIMARY KEY,
                         leaseId TEXT NOT NULL,
                         rentCents INTEGER NOT NULL,
