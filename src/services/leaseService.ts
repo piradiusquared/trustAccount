@@ -16,7 +16,7 @@ export const leaseService = {
     async getActive(): Promise<LeaseWithPropertyDetails[]> {
         const db = await getDatabase();
         const raws = await db.select<any[]>(
-            `SELECT l.*, p.address as propertyAddress 
+            `SELECT l.*, p.reference as propertyRef
        FROM leases l
        INNER JOIN properties p ON l.propertyId = p.id
        WHERE l.status = 'active'`
@@ -72,6 +72,10 @@ export const leaseService = {
             createdAt: now,
             updatedAt: now,
         };
+        
+        const rentCents = record.rentCents * 100;
+        const bondCents = record.bondCents * 100;
+        const existingTenantCreditCents = record.existingTenantCreditCents * 100;
 
         await db.execute(
             `INSERT INTO leases (
@@ -80,8 +84,8 @@ export const leaseService = {
         actualMoveOutDate, lettingFeeSelection, status, createdAt, updatedAt
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
-                record.id, record.propertyId, record.leaseTerm, record.startDate, record.endDate, record.rentFrequency, record.rentCents,
-                record.bondCents, record.existingTenantCreditCents, record.tenantCount,
+                record.id, record.propertyId, record.leaseTerm, record.startDate, record.endDate, record.rentFrequency, rentCents,
+                bondCents, existingTenantCreditCents, record.tenantCount,
                 record.petsAllowed, record.petCount, record.actualMoveOutDate, record.lettingFee,
                 record.status, record.createdAt, record.updatedAt
             ]
