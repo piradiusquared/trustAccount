@@ -1,6 +1,5 @@
-import { Link } from 'react-router'
 import { EmptyPaymentForm, RentRecord, PaymentInput, LeaseRecord } from '../../lib/datatypes'
-import { useEffect, useState } from 'react'
+import { SubmitEventHandler, useEffect, useState } from 'react'
 import { paymentService } from '../../services/paymentService';
 import { useForm } from '../../services/utils';
 import { leaseService } from '../../services/leaseService';
@@ -28,15 +27,16 @@ export function Payment() {
 
         const paymentCents = form.paymentCents * 100;
 
-        const payload: PaymentInput = {
-            paymentCents : paymentCents,
-            reason : form.reason.trim(),
-            paymentDate: form.paymentDate.trim(),
-            leaseId : form.leaseId.trim()
-        }
+        // const payload: PaymentInput = {
+        //     paymentCents : paymentCents,
+        //     reason : form.reason.trim(),
+        //     paymentDate: form.paymentDate.trim(),
+        //     leaseId : form.leaseId.trim()
+        // }
 
         try {
             const newPayment = await paymentService.processRent(form.leaseId, paymentCents, form.paymentDate);
+            console.log('[Frontend] Successful payment: ', newPayment);
             setForm(EmptyPaymentForm);
         } catch (error) {
             console.error("failed to process payment: ?", error);
@@ -91,10 +91,10 @@ export function Payment() {
                             <span>Lease Reference</span>
                             <select name="leaseId" value={form.leaseId} onChange={handleChange} required>
                                 <option value="">-- Select a Lease --</option>
-                                {/* TODO: add a reference input to leases for readability */}
+                                {/* TODO: join property ref to leases, use property reference for readabilty */}
                                 {leaseList.map((lease) => (
                                     <option key={lease.id} value={lease.id}>
-                                        {lease.id}
+                                        {(lease as any).propertyRef}
                                     </option>
                                 ))}
                             </select>
