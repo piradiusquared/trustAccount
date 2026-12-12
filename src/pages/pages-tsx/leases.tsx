@@ -16,6 +16,7 @@ export function Leases() {
     useEffect(() => {
         leaseService.getActive().then(setLeases);
     })
+
     return (
         <div className="content-container">
             <header className="content-header">
@@ -33,7 +34,7 @@ export function Leases() {
                             <th className="content-table-th">Tenant</th>
                             <th className="content-table-th">Lease Start</th>
                             <th className="content-table-th">Lease End</th>
-                            <th className="content-table-th">Rent (cents)</th>
+                            <th className="content-table-th">Rent (dollars)</th>
                             <th className="content-table-th">Tenant Credits</th>
                             {/* TODO: contract and actions */}
                         </tr>
@@ -42,12 +43,12 @@ export function Leases() {
                     <tbody>
                         {leases.map(lease => (
                             <tr key={lease.id}>
-                                <td className="content-table-td">{lease.propertyId}</td>
+                                <td className="content-table-td">{(lease as any).propertyRef}</td>
                                 <td className="content-table-td">[PLACEHOLDER]</td>
                                 <td className="content-table-td">{lease.startDate}</td>
                                 <td className="content-table-td">{lease.endDate}</td>
-                                <td className="content-table-td">{lease.rentCents}</td>
-                                <td className="content-table-td">{lease.existingTenantCreditCents}</td>
+                                <td className="content-table-td">{lease.rentCents / 100}</td>
+                                <td className="content-table-td">{lease.existingTenantCreditCents / 100}</td>
                             </tr>
                         ))}
                     </tbody>
@@ -112,7 +113,7 @@ export function NewLease() {
             rentFrequency : getRentFreq(propertyList, form.propertyId),
             rentCents : form.rentCents,
             bondCents : form.bondCents,
-            existingTenantCreditCents : form.existingTenantCreditCents ? form.existingTenantCreditCents : undefined,
+            existingTenantCreditCents : form.existingTenantCreditCents,
             tenantCount : tenantCount,
             petsAllowed : form.petsAllowed ? form.petsAllowed : undefined,
             petCount : form.petCount ? form.petCount : undefined,
