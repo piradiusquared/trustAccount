@@ -128,9 +128,9 @@ export interface PropertyRecord {
     isFurnished: string;
     commissionRatePercent: string;
     adminFeeCents: number;
-    backyardMaintenanceFeeCents?: number;
-    advertisementFeeCents?: number;
-    agreedSpendingLimitCents?: number;
+    backyardMaintenanceFeeCents: number;
+    advertisementFeeCents: number;
+    agreedSpendingLimitCents: number;
     notes?: string;
 
     status: RecordStatus;
@@ -147,9 +147,9 @@ export interface CreatePropertyInput {
     rentFrequency: string;
     commissionRatePercent: string;
     adminFeeCents: number;
-    backyardMaintenanceFeeCents?: number;
-    advertisementFeeCents?: number;
-    agreedSpendingLimitCents?: number;
+    backyardMaintenanceFeeCents: number;
+    advertisementFeeCents: number;
+    agreedSpendingLimitCents: number;
     notes?: string;
 }
 
@@ -162,9 +162,9 @@ export interface PropertyFormState extends DetailedAddress {
     rentFrequency: string; // derived from property type use switch statement
     commissionRatePercent: string;
     adminFeeCents: number;
-    backyardMaintenanceFeeCents?: number;
-    advertisementFeeCents?: number;
-    agreedSpendingLimitCents?: number;
+    backyardMaintenanceFeeCents: number;
+    advertisementFeeCents: number;
+    agreedSpendingLimitCents: number;
     notes?: string;
 };
 
@@ -207,8 +207,8 @@ export interface LeaseRecord {
     endDate: IsoDate;
     rentFrequency: string;
     rentCents: number;
-    bondCents?: number;
-    existingTenantCreditCents?: number;
+    bondCents: number;
+    existingTenantCreditCents: number;
     tenantCount?: number;
     petsAllowed?: number;
     petCount?: number;
@@ -229,8 +229,8 @@ export interface CreateLeaseInput {
     endDate: string;
     rentFrequency: string;
     rentCents: number;
-    bondCents?: number;
-    existingTenantCreditCents?: number;
+    bondCents: number;
+    existingTenantCreditCents: number;
     tenantCount?: number;
     petsAllowed?: number;
     petCount?: number;
