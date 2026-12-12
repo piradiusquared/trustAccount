@@ -132,9 +132,9 @@ export function NewProperty() {
             rentFrequency: rentFreq,
             commissionRatePercent: form.commissionRatePercent,
             adminFeeCents: form.adminFeeCents,
-            backyardMaintenanceFeeCents: form.backyardMaintenanceFeeCents ? form.backyardMaintenanceFeeCents : undefined,
-            advertisementFeeCents: form.advertisementFeeCents ? form.advertisementFeeCents : undefined,
-            agreedSpendingLimitCents: form.agreedSpendingLimitCents ? form.agreedSpendingLimitCents : undefined,
+            backyardMaintenanceFeeCents: form.backyardMaintenanceFeeCents,
+            advertisementFeeCents: form.advertisementFeeCents,
+            agreedSpendingLimitCents: form.agreedSpendingLimitCents,
             notes: form.notes ? form.notes.trim() : undefined,
         }
         try {

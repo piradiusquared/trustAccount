@@ -8,7 +8,7 @@ export interface PropertyWithOwner extends PropertyRecord {
 
 export const propertyService = {
     /**
-     * Fetch ***active*** properties and join the owner's name for your master property list dashboard
+     * Fetch ***active*** properties and join the owner's name 
      * @returns property records joined with respective owners
      */
     async getActive(): Promise<PropertyRecord[]> {
@@ -23,7 +23,7 @@ export const propertyService = {
     },
 
     /**
-     * Fetch ***inactive*** properties and join the owner's name for your master property list dashboard
+     * Fetch ***inactive*** properties and join the owner's name
      * @returns property records joined with respective owners
      */
     async getInactive(): Promise<PropertyRecord[]> {
@@ -78,6 +78,11 @@ export const propertyService = {
             updatedAt: now,
         };
 
+        const adminFeeCents = record.adminFeeCents * 100;
+        const backyardMaintenanceFeeCents = record.backyardMaintenanceFeeCents * 100;
+        const advertisementFeeCents = record.advertisementFeeCents * 100;
+        const agreedSpendingLimitCents = record.agreedSpendingLimitCents * 100;
+
         await db.execute(
             `INSERT INTO properties (
         id, reference, ownerId, propertyType, address, isFurnished, rentFrequency,
@@ -86,8 +91,8 @@ export const propertyService = {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 record.id, record.reference, record.ownerId, record.propertyType, record.address, record.isFurnished, record.rentFrequency,
-                record.commissionRatePercent, record.adminFeeCents, record.backyardMaintenanceFeeCents,
-                record.advertisementFeeCents, record.agreedSpendingLimitCents, record.notes, record.status, record.createdAt, record.updatedAt
+                record.commissionRatePercent, adminFeeCents, backyardMaintenanceFeeCents,
+                advertisementFeeCents, agreedSpendingLimitCents, record.notes, record.status, record.createdAt, record.updatedAt
             ]
         );
         return record;
