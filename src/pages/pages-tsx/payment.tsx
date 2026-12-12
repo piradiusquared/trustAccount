@@ -91,7 +91,6 @@ export function Payment() {
                             <span>Lease Reference</span>
                             <select name="leaseId" value={form.leaseId} onChange={handleChange} required>
                                 <option value="">-- Select a Lease --</option>
-                                {/* TODO: join property ref to leases, use property reference for readabilty */}
                                 {leaseList.map((lease) => (
                                     <option key={lease.id} value={lease.id}>
                                         {(lease as any).propertyRef}
