@@ -56,7 +56,7 @@ export function Payment() {
                     <thead>
                         <tr>
                             <th className='content-table-th'>Property ref</th>
-                            <th className='content-table-th'>Weekly due</th>
+                            <th className='content-table-th'>Weekly due (cents)</th>
                             <th className='content-table-th'>Credit cents</th>
                             <th className='content-table-th'>Days of lease remaining</th>
                             <th className='content-table-th'>Lease remaining</th>
@@ -70,7 +70,7 @@ export function Payment() {
                         {payments.map(payment => (
                             <tr key={payment.daysLeft}>
                                 <td className='content-table-td'>{}</td>
-                                <td className='content-table-td'>{payment.amountDueCents}</td>
+                                <td className='content-table-td'>{payment.weeklyDueCents}</td>
                                 <td className='content-table-td'>{payment.creditCents}</td>
                                 <td className='content-table-td'>{payment.daysLeft}</td>
                                 <td className='content-table-td'>{payment.leaseRemainCents}</td>

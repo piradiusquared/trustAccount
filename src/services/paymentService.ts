@@ -1,6 +1,6 @@
 import { getDatabase } from '../lib/database';
 import { v7 as uuidv7 } from 'uuid';
-import { CreatePaymentInput, EntityId, PaymentInput, PaymentRecord, PaymentRecord } from '../lib/datatypes';
+import { CreatePaymentInput, EntityId, PaymentInput, PaymentRecord } from '../lib/datatypes';
 import { AUD, dinero, Dinero,  } from 'dinero.js';
 
 
@@ -83,7 +83,7 @@ export const paymentService = {
 
         // Save the updated paidTo, creditCents, and updatedAt back to SQLite
         await db.execute(
-            `UPDATE rent 
+            `UPDATE payments 
             SET paidTo = ?, creditCents = ?, daysLeft = ?, leaseRemainCents = ?, updatedAt = ? 
             WHERE leaseId = ?`,
             [paidToDate, newCredit, daysLeft, leaseRemain, updatedAt, id]

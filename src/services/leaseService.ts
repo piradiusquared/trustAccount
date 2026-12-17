@@ -103,20 +103,20 @@ export const leaseService = {
             );
         }
 
-        const leaseRemaining = record.rentCents * ((record.leaseTerm as unknown) as number);
-        const amountDueCents = record.rentCents;
+        const leaseRemaining = rentCents * ((record.leaseTerm as unknown) as number);
         const daysLeft = -7;
         const paidTo = record.startDate;
 
         await db.execute(
             `INSERT INTO payments (
-                id, leaseId, rentCents, creditCents, rentFrequency, startDate,
-                endDate, paidTo, daysLeft, amountDueCents, leaseRemainCents
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                id, leaseId, creditCents, rentFrequency, startDate,
+                endDate, paidTo, daysLeft, weeklyDueCents, leaseRemainCents
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
-                uuidv7(), leaseId, record.rentCents, record.existingTenantCreditCents,
+                uuidv7(), leaseId, existingTenantCreditCents,
                 record.rentFrequency, record.startDate, record.endDate, paidTo, // paidto = lease start 
-                daysLeft, amountDueCents, leaseRemaining // 1 week rent due at lease start
+                daysLeft, rentCents, // weeklyDueCents
+                leaseRemaining // 1 week rent due at lease start
                 
             ]
         )

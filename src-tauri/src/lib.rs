@@ -107,14 +107,13 @@ pub fn run() {
                     CREATE TABLE IF NOT EXISTS payments (
                         id TEXT PRIMARY KEY,
                         leaseId TEXT NOT NULL,
-                        rentCents INTEGER NOT NULL,
                         rentFrequency TEXT NOT NULL CHECK (rentFrequency IN ('weekly', 'fortnightly', 'monthly')),
                         startDate TEXT NOT NULL,
                         endDate TEXT NOT NULL,
 
                         paidTo TEXT NOT NULL, -- paid to date
                         daysLeft INTEGER NOT NULL,
-                        amountDueCents INTEGER NOT NULL,
+                        weeklyDueCents INTEGER NOT NULL, -- how much due a week
                         leaseRemainCents INTEGER,
                         creditCents INTEGER,
 

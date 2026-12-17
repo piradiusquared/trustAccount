@@ -287,7 +287,7 @@ export interface PaymentRecord {
     endDate: string;
     paidTo: string;
     daysLeft: number;
-    amountDueCents: number;
+    weeklyDueCents: number;
     leaseRemainCents: number;
 
     createdAt: IsoDate;
@@ -302,7 +302,7 @@ export interface CreatePaymentInput {
     endDate: string;
     paidTo: string;
     daysLeft: number;
-    amountDueCents: number;
+    weeklyDueCents: number;
     leaseRemainCents: number;
 }
 
@@ -314,7 +314,7 @@ export const EmptyRentForm: CreatePaymentInput = {
     endDate: '',
     paidTo: '',
     daysLeft: 0,
-    amountDueCents: 0,
+    weeklyDueCents: 0,
     leaseRemainCents: 0
 }
 
