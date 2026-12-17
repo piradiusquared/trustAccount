@@ -1,0 +1,1 @@
+- In `new properties`, if the country input isn't Australia, then the address breaks as defaults to "overseas address"
