@@ -280,7 +280,6 @@ export const EmptyTenantForm: CreateTenantInput = {
 export interface PaymentRecord {
     id: EntityId;
     leaseId: EntityId;
-    rentCents: number;
     creditCents: number;
     rentFrequency: string;
     startDate: string;
@@ -295,7 +294,6 @@ export interface PaymentRecord {
 }
 
 export interface CreatePaymentInput {
-    rentCents: number;
     creditCents: number;
     rentFrequency: string;
     startDate: string;
@@ -307,7 +305,6 @@ export interface CreatePaymentInput {
 }
 
 export const EmptyRentForm: CreatePaymentInput = {
-    rentCents: 0,
     creditCents: 0,
     rentFrequency: '',
     startDate: '',

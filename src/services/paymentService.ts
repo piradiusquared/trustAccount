@@ -71,15 +71,16 @@ export const paymentService = {
         const entry = rows[0]; // get entry from rent
 
         const rawPayment = rentInc + entry.creditCents;
-        const daysPaid = Math.floor((rawPayment * 7) / entry.rentCents);
+        const daysPaid = Math.floor((rawPayment * 7) / entry.weeklyDueCents);
         const daysLeft = entry.daysLeft + daysPaid;
 
-        const costOfDays = Math.floor((daysPaid * entry.rentCents) / 7);
+        const costOfDays = Math.floor((daysPaid * entry.weeklyDueCents) / 7);
         const leaseRemain = entry.leaseRemainCents - costOfDays;
         const newCredit = rawPayment - costOfDays;
 
         const paidToDate = new Date(entry.paidTo);
         paidToDate.setUTCDate(paidToDate.getUTCDate() + daysPaid);
+        console.log(paidToDate);
 
         // Save the updated paidTo, creditCents, and updatedAt back to SQLite
         await db.execute(

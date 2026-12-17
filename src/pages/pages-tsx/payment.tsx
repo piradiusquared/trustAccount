@@ -61,7 +61,6 @@ export function Payment() {
                             <th className='content-table-th'>Days of lease remaining</th>
                             <th className='content-table-th'>Lease remaining</th>
                             <th className='content-table-th'>Paid to</th>
-                            <th className='content-table-th'>Rent per week cents</th>
                             <th className='content-table-th'>Rent pay frequency</th>
                         </tr>
                     </thead>
@@ -75,7 +74,6 @@ export function Payment() {
                                 <td className='content-table-td'>{payment.daysLeft}</td>
                                 <td className='content-table-td'>{payment.leaseRemainCents}</td>
                                 <td className='content-table-td'>{payment.paidTo}</td>
-                                <td className='content-table-td'>{payment.rentCents}</td>
                                 <td className='content-table-td'>{payment.rentFrequency}</td>
                             </tr>
                         ))}
