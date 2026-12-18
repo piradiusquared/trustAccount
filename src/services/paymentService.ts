@@ -2,6 +2,7 @@ import { getDatabase } from '../lib/database';
 import { v7 as uuidv7 } from 'uuid';
 import { CreatePaymentInput, EntityId, PaymentInput, PaymentRecord } from '../lib/datatypes';
 import { AUD, dinero, Dinero,  } from 'dinero.js';
+import { addDaysToDateString } from './utils';
 
 
 export const paymentService = {
@@ -78,8 +79,10 @@ export const paymentService = {
         const leaseRemain = entry.leaseRemainCents - costOfDays;
         const newCredit = rawPayment - costOfDays;
 
-        const paidToDate = new Date(entry.paidTo);
-        paidToDate.setUTCDate(paidToDate.getUTCDate() + daysPaid);
+        // const paidToDate = new Date(entry.paidTo);
+        // paidToDate.setUTCDate(paidToDate.getUTCDate() + daysPaid);
+        // console.log(paidToDate);
+        const paidToDate = addDaysToDateString(entry.paidTo, daysPaid);
         console.log(paidToDate);
 
         // Save the updated paidTo, creditCents, and updatedAt back to SQLite

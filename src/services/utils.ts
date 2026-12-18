@@ -30,6 +30,29 @@ export function getLocalIsoString(): string {
     return localDate.toISOString().slice(0, -1);
 }
 
+
+// safely add days to a "YYYY-MM-DD" string (e.g. for processRent)
+export function addDaysToDateString(dateStr: string, days: number): string {
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const utcDate = new Date(Date.UTC(year, month - 1, day + days));
+
+    return utcDate.toISOString().slice(0, 10); // Always returns "YYYY-MM-DD"
+}
+
+// safely calculate days remaining from "YYYY-MM-DD" against today's local calendar date
+export function getDaysRemaining(paidToStr: string): number {
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+
+    const [year, month, day] = paidToStr.split('-').map(Number);
+    const targetUtc = Date.UTC(year, month - 1, day);
+
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
+    return Math.round((targetUtc - todayUtc) / MS_PER_DAY);
+}
+
+
+
 /**
  * Combines detailed address components into a single address.  
  * Overseas address is optional

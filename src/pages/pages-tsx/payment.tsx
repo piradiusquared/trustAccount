@@ -38,9 +38,11 @@ export function Payment() {
             const newPayment = await paymentService.processRent(form.leaseId, paymentCents, form.paymentDate);
             console.log('[Frontend] Successful payment: ', newPayment);
             setForm(EmptyPaymentForm);
+            (document.getElementById("new-payment-form") as HTMLFormElement).reset(); // reset form
         } catch (error) {
             console.error("failed to process payment: ?", error);
         }
+
     }
 
     return (
@@ -83,7 +85,7 @@ export function Payment() {
 
             <h1>New payment</h1>
             <div className="content-form-flex">
-                <form className='content-form' onSubmit={handleSubmit}>
+                <form className='content-form' id="new-payment-form" onSubmit={handleSubmit}>
                     <div className="content-form-flex">
                         <label>
                             <span>Lease Reference</span>
