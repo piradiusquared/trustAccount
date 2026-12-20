@@ -121,6 +121,21 @@ pub fn run() {
                         updatedAt STRING,
                         FOREIGN KEY (leaseId) REFERENCES leases(id) ON DELETE CASCADE
                     );
+
+                    -- 6. Reconciliation Ledger
+                    CREATE TABLE IF NOT EXISTS ledger (
+                        id TEXT PRIMARY KEY,
+                        targetType TEXT NOT NULL,
+                        targetId TEXT NOT NULL,
+                        kind TEXT NOT NULL,
+                        amountCents INTEGER,
+                        deltaCents INTEGER,
+                        paymentDate STRING,
+                        note TEXT,
+                        isReconciled INTEGER,
+
+                        createdAt STRING
+                    );
             ",
             kind: MigrationKind::Up,
         }

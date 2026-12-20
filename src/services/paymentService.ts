@@ -8,7 +8,11 @@ import { addDaysToDateString } from './utils';
 export const paymentService = {
     async getAll(): Promise<PaymentRecord[]> {
         const db = await getDatabase();
-        return await db.select<PaymentRecord[]>('SELECT * FROM payments');
+        return await db.select<PaymentRecord[]>(`
+            SELECT r.*, p.reference
+            FROM payments as r
+            JOIN leases AS l ON r.leaseId = l.id
+            JOIN properties AS p ON l.propertyId = p.id`);
     },
 
     async getPropertyRef(id: EntityId): Promise<string>{
@@ -58,7 +62,7 @@ export const paymentService = {
      */
     async processRent(id: EntityId, rentInc: number, updatedAt: string): Promise<void> {
         const db = await getDatabase();
-        // const now = new Date().toISOString();
+        const now = new Date().toISOString();
 
         const rows = await db.select<PaymentRecord[]>(
         `SELECT * FROM payments WHERE leaseId = ?`,
@@ -68,7 +72,7 @@ export const paymentService = {
         if (rows.length === 0) {
         throw new Error(`No rent record found for leaseId: ${id}`);
         }
-
+        // calculation for maths
         const entry = rows[0]; // get entry from rent
 
         const rawPayment = rentInc + entry.creditCents;
@@ -79,19 +83,42 @@ export const paymentService = {
         const leaseRemain = entry.leaseRemainCents - costOfDays;
         const newCredit = rawPayment - costOfDays;
 
-        // const paidToDate = new Date(entry.paidTo);
-        // paidToDate.setUTCDate(paidToDate.getUTCDate() + daysPaid);
-        // console.log(paidToDate);
         const paidToDate = addDaysToDateString(entry.paidTo, daysPaid);
-        console.log(paidToDate);
 
+        await db.execute('BEGIN TRANSACTION;');
+        try {
+            await db.execute(
+                `UPDATE payments 
+                SET paidTo = ?, creditCents = ?, daysLeft = ?, leaseRemainCents = ?, updatedAt = ? 
+                WHERE leaseId = ?`,
+                [paidToDate, newCredit, daysLeft, leaseRemain, updatedAt, id]
+            );
+
+            await db.execute(
+                `INSERT INTO ledger (
+                id, targetType, targetId, kind, amountCents, deltaCents, paymentDate, note, 
+                isReconciled, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                [
+                    crypto.randomUUID(),
+                    'lease',
+                    id,
+                    'payment',
+                    rentInc,
+                    rentInc,
+                    updatedAt,
+                    `Rent payment (${daysPaid} days, paid to ${paidToDate})`,
+                    0, // 0, not reconciled by default
+                    now
+                ]
+            );
+
+            await db.execute('COMMIT;');
+        } catch (error) {
+            await db.execute('ROLLBACK;');
+            throw error;
+        }
         // Save the updated paidTo, creditCents, and updatedAt back to SQLite
-        await db.execute(
-            `UPDATE payments 
-            SET paidTo = ?, creditCents = ?, daysLeft = ?, leaseRemainCents = ?, updatedAt = ? 
-            WHERE leaseId = ?`,
-            [paidToDate, newCredit, daysLeft, leaseRemain, updatedAt, id]
-        );
+
     },
 
     // Not sure if needed
