@@ -58,10 +58,10 @@ export function Payment() {
                     <thead>
                         <tr>
                             <th className='content-table-th'>Property ref</th>
-                            <th className='content-table-th'>Weekly due (cents)</th>
-                            <th className='content-table-th'>Credit cents</th>
+                            <th className='content-table-th'>Weekly due (dollars)</th>
+                            <th className='content-table-th'>Credit cents (dollars)</th>
                             <th className='content-table-th'>Days of lease remaining</th>
-                            <th className='content-table-th'>Lease remaining</th>
+                            <th className='content-table-th'>Lease remaining (dollars)</th>
                             <th className='content-table-th'>Paid to</th>
                             <th className='content-table-th'>Rent pay frequency</th>
                         </tr>
@@ -70,11 +70,11 @@ export function Payment() {
                     <tbody>
                         {payments.map(payment => (
                             <tr key={payment.daysLeft}>
-                                <td className='content-table-td'>{}</td>
-                                <td className='content-table-td'>{payment.weeklyDueCents}</td>
-                                <td className='content-table-td'>{payment.creditCents}</td>
+                                <td className='content-table-td'>{(payment as any).reference}</td>
+                                <td className='content-table-td'>{payment.weeklyDueCents / 100}</td>
+                                <td className='content-table-td'>{payment.creditCents / 100}</td>
                                 <td className='content-table-td'>{payment.daysLeft}</td>
-                                <td className='content-table-td'>{payment.leaseRemainCents}</td>
+                                <td className='content-table-td'>{payment.leaseRemainCents / 100}</td>
                                 <td className='content-table-td'>{payment.paidTo}</td>
                                 <td className='content-table-td'>{payment.rentFrequency}</td>
                             </tr>
@@ -101,17 +101,17 @@ export function Payment() {
 
                         <label>
                             <span>Payment Amount (dollars)</span>
-                            <input name="paymentCents" onChange={handleChange}></input>
+                            <input name="paymentCents" onChange={handleChange} required></input>
                         </label>
 
                         <label>
                             <span>Payment Date</span>
-                            <input type="date" name="paymentDate" onChange={handleChange}></input>
+                            <input type="date" name="paymentDate" onChange={handleChange} required></input>
                         </label>
 
                         <label>
                             <span>Payment Reason</span>
-                            <input name="reason" onChange={handleChange}></input>
+                            <input name="reason" onChange={handleChange} required></input>
                         </label>
                     </div>
                     

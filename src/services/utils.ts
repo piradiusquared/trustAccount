@@ -217,3 +217,18 @@ export function useData<T extends StatusRec>(service: IsStatusService<T>) {
 
     return { active, inactive, loading, error, refresh: fetchAll, toggleStatus };
 }
+
+    // reconciliation, havent put in the ledger records as a data table format
+export function convertLedgerToCsv(rows: LedgerEntryRecord[]): string {
+    const headers = ['Date', 'Kind', 'Amount ($)', 'Reconciled', 'Note'];
+    
+    const lines = rows.map((row) => [
+        row.occurredOn,
+        row.kind,
+        (row.amountCents / 100).toFixed(2),
+        (row as any).isReconciled ? 'Yes' : 'No',
+        `"${(row.note || '').replace(/"/g, '""')}"` // Escape quotes for CSV safety
+    ].join(','));
+
+    return [headers.join(','), ...lines].join('\n');
+}
