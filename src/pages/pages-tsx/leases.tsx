@@ -138,7 +138,7 @@ export function NewLease() {
     return (
         <div className="content-container">
             <header className="content-header">
-                <h1>New Property</h1>
+                <h1>New Lease</h1>
                 <Link to='/leases'>Back</Link>
             </header>
 
@@ -158,18 +158,6 @@ export function NewLease() {
                     </label>
 
                     <label>
-                        <span>Lease Term:</span>
-                        <select name="leaseTerm" value={form.leaseTerm} onChange={handleChange} required>
-                            <option value="26">6 Months (26 weeks)</option>
-                            <option value="52">12 Months (52 weeks)</option>
-                            <option value="78">18 Months (78 weeks)</option>
-                            <option value="104">24 Months (104 weeks)</option>
-                            <option value="156">36 Months (156 weeks)</option>
-                            <option value="periodic">No fixed term (periodic)</option>
-                        </select>
-                    </label>
-
-                    <label>
                         <span>Lease Start Date:</span>
                         <input type="date" name="startDate" value={form.startDate} onChange={handleChange} required></input>
                         {/* <span>Wednesday</span> quality of life change */}
@@ -178,6 +166,19 @@ export function NewLease() {
                     <label>
                         <span>Lease End Date:</span>
                         <input type="date" name="endDate" value={form.endDate} onChange={handleChange} required></input>
+                    </label>
+
+                    <label>
+                        <span>Lease Term:</span>
+                        <select name="leaseTerm" value={form.leaseTerm} onChange={handleChange} required>
+                            <option value="-">Select a duration</option>
+                            <option value="26">6 Months (26 weeks)</option>
+                            <option value="52">12 Months (52 weeks)</option>
+                            <option value="78">18 Months (78 weeks)</option>
+                            <option value="104">24 Months (104 weeks)</option>
+                            <option value="156">36 Months (156 weeks)</option>
+                            <option value="periodic">No fixed term (periodic)</option>
+                        </select>
                     </label>
 
                     <label>
@@ -196,12 +197,7 @@ export function NewLease() {
                     </label>
 
                     <br></br>
-
-                    <label>
-                        <span>No. of Tenants. Automatic</span>
-                    </label>
-
-                    <br></br>
+                    
                     <label> 
                         <span>Pets Allowed:</span>
                         <select name="petsAllowed" onChange={handleChange} required>
