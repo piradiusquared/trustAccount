@@ -40,12 +40,13 @@ export function addDaysToDateString(dateStr: string, days: number): string {
 }
 
 // safely calculate days remaining from "YYYY-MM-DD" against today's local calendar date
-export function getDaysRemaining(paidToStr: string): number {
+export function getDaysRemaining(targetDateStr: string): number {
     const now = new Date();
     const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 
-    const [year, month, day] = paidToStr.split('-').map(Number);
-    const targetUtc = Date.UTC(year, month - 1, day);
+    // Expects "YYYY-MM-DD" (e.g., "2026-12-28")
+    const [year, month, day] = targetDateStr.slice(0, 10).split('-').map(Number);
+    const targetUtc = Date.UTC(year, month - 1, day - 7);
 
     const MS_PER_DAY = 1000 * 60 * 60 * 24;
     return Math.round((targetUtc - todayUtc) / MS_PER_DAY);
@@ -156,7 +157,7 @@ export function useFormArray<T extends object>(initial: T, maxEntries: number) {
 // Imports for below
 // Changing the activity of an entry
 import { useEffect, useCallback } from "react";
-import { EntityId, RecordStatus } from "../lib/datatypes";
+import { EntityId, LedgerRecord, RecordStatus } from "../lib/datatypes";
 
 export interface StatusRec {
     id: EntityId;
@@ -219,11 +220,11 @@ export function useData<T extends StatusRec>(service: IsStatusService<T>) {
 }
 
     // reconciliation, havent put in the ledger records as a data table format
-export function convertLedgerToCsv(rows: LedgerEntryRecord[]): string {
+export function convertLedgerToCsv(rows: LedgerRecord[]): string {
     const headers = ['Date', 'Kind', 'Amount ($)', 'Reconciled', 'Note'];
     
     const lines = rows.map((row) => [
-        row.occurredOn,
+        row.paymentDate,
         row.kind,
         (row.amountCents / 100).toFixed(2),
         (row as any).isReconciled ? 'Yes' : 'No',

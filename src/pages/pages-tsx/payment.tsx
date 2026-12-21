@@ -1,7 +1,7 @@
 import { EmptyPaymentForm, PaymentRecord, PaymentInput, LeaseRecord } from '../../lib/datatypes'
 import { SubmitEventHandler, useEffect, useState } from 'react'
 import { paymentService } from '../../services/paymentService';
-import { useForm } from '../../services/utils';
+import { getDaysRemaining, useForm } from '../../services/utils';
 import { leaseService } from '../../services/leaseService';
 
 /**
@@ -68,17 +68,20 @@ export function Payment() {
                     </thead>
 
                     <tbody>
-                        {payments.map(payment => (
+                        {payments.map((payment) => {
+                            const daysLeft = getDaysRemaining(payment.paidTo);
+                            return (
                             <tr key={payment.daysLeft}>
                                 <td className='content-table-td'>{(payment as any).reference}</td>
                                 <td className='content-table-td'>{payment.weeklyDueCents / 100}</td>
                                 <td className='content-table-td'>{payment.creditCents / 100}</td>
-                                <td className='content-table-td'>{payment.daysLeft}</td>
+                                <td className='content-table-td' style={{color: daysLeft < 0 ? 'red' : 'inherit'}}>{daysLeft}</td>
                                 <td className='content-table-td'>{payment.leaseRemainCents / 100}</td>
                                 <td className='content-table-td'>{payment.paidTo}</td>
                                 <td className='content-table-td'>{payment.rentFrequency}</td>
                             </tr>
-                        ))}
+                            );
+                        })}
                     </tbody>
                 </table>
             </div>

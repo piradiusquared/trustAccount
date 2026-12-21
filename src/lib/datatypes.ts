@@ -345,3 +345,20 @@ export const EmptyPaymentForm: PaymentInput = {
     paymentDate: '',
     reason: ''
 }
+
+/**
+ * Reconciliation data entry (named ledgers)
+ */
+export interface LedgerRecord {
+    id: EntityId;
+    targetType: string;
+    targetId: EntityId;
+    kind: string;
+    amountCents: number;
+    deltaCents: number;
+    paymentDate: string;
+    note: string;
+    isReconciled: number;
+    
+    createdAt: IsoDate;
+}
