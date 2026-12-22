@@ -12,6 +12,11 @@ import { Payment } from './pages/pages-tsx/payment'
 import './app.css'
 
 function App() {
+// optional update all days remaining when app starts
+//   await db.execute(
+//   `UPDATE rent 
+//    SET daysRemaining = CAST(ROUND(julianday(substr(paidTo, 1, 10)) - julianday(date('now', 'localtime'))) AS INTEGER)`
+// );
   return (
     <>
       <nav className='topnav'> {/* Remove inline styling */}
