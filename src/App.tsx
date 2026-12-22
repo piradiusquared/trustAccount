@@ -7,6 +7,8 @@ import Dashboard from './pages/pages-tsx/dashboard'
 import { Properties, NewProperty} from './pages/pages-tsx/properties'
 import { Leases, NewLease } from './pages/pages-tsx/leases'
 import { Payment } from './pages/pages-tsx/payment'
+import { Ledgers } from './pages/pages-tsx/ledgers'
+
 
 // CSS imports
 import './app.css'
@@ -25,6 +27,7 @@ function App() {
         <Link className='toplink' to='/properties'>Properties</Link>
         <Link className='toplink' to='/leases'>Leases</Link>
         <Link className='toplink' to='/payment'>Payment</Link>
+        <Link className='toplink' to='/ledgers'>Ledgers</Link>
       </nav>
 
 
@@ -49,6 +52,8 @@ function App() {
         {/* Payment */}
         <Route path='/payment' element={<Payment />} />
         {/* <Route path='/payment/new-payment' element={<NewPayment />} /> */}
+
+        <Route path='/ledgers' element={<Ledgers />} />
       </Routes>
     </>
   )
