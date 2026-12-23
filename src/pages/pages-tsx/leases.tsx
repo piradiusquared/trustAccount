@@ -14,7 +14,7 @@ import { leaseService } from "../../services/leaseService"
 export function Leases() {
     const [leases, setLeases] = useState<LeaseRecord[]>([]);
     useEffect(() => {
-        leaseService.getActive().then(setLeases);
+        leaseService.getActiveAndTenants().then(setLeases);
     })
 
     return (
@@ -31,7 +31,7 @@ export function Leases() {
                     <thead>
                         <tr>
                             <th className="content-table-th">Property Ref</th>
-                            <th className="content-table-th">Tenant</th>
+                            <th className="content-table-th">Tenant/s</th>
                             <th className="content-table-th">Lease Start</th>
                             <th className="content-table-th">Lease End</th>
                             <th className="content-table-th">Rent (dollars)</th>
@@ -44,7 +44,7 @@ export function Leases() {
                         {leases.map(lease => (
                             <tr key={lease.id}>
                                 <td className="content-table-td">{(lease as any).propertyRef}</td>
-                                <td className="content-table-td">[PLACEHOLDER]</td>
+                                <td className="content-table-td">{(lease as any).tenantNames}</td>
                                 <td className="content-table-td">{lease.startDate}</td>
                                 <td className="content-table-td">{lease.endDate}</td>
                                 <td className="content-table-td">{lease.rentCents / 100}</td>

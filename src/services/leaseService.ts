@@ -24,6 +24,18 @@ export const leaseService = {
         return raws.map((raw) => mapLeaseFromDb(raw) as LeaseWithPropertyDetails);
     },
 
+    async getActiveAndTenants(): Promise<LeaseWithPropertyDetails[]> {
+        const db = await getDatabase();
+        const raws = await db.select<any[]>(
+            `SELECT l.*, p.reference as propertyRef, STRING_AGG(t.firstName, ', ') as tenantNames
+        FROM leases l
+        INNER JOIN properties p ON l.propertyId = p.id
+        JOIN tenants t ON t.leaseId = l.id
+        WHERE l.status = 'active'`
+        );
+        return raws.map((raw) => mapLeaseFromDb(raw) as LeaseWithPropertyDetails);
+    },
+
     /**
      * Fetches only inactive leases
      * @returns record with address of all inactive leases
